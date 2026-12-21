@@ -89,18 +89,18 @@
             margin-bottom: 24px;
             text-align: start;
         }
-        video, .shot {
+        video {
             width: 100%;
+            max-height: 520px;
             border-radius: 14px;
             background: #020617;
             border: 1px solid rgba(255, 255, 255, 0.1);
             display: block;
         }
-        .shots {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 12px;
+        .video-note {
+            color: #9ca3af;
+            font-size: 0.84rem;
+            margin-top: 8px;
         }
         .features {
             display: grid;
@@ -152,7 +152,7 @@
             font-weight: 600;
         }
         @media (max-width: 640px) {
-            .features, .shots {
+            .features {
                 grid-template-columns: 1fr;
             }
         }
@@ -167,40 +167,39 @@
 
         <img src="logo.webp" alt="MatchPoint Official Icon" class="logo-img">
         <div class="brand-name">MatchPoint</div>
-        <div class="badge" data-i18n="badge">Multi-Sport &amp; Venue Platform</div>
+        <div class="badge" data-i18n="badge">Smart Player Discovery &amp; Scout Mode</div>
 
-        <h1 data-i18n="headline">Simple Court Booking &amp; Match Coordination</h1>
+        <h1 data-i18n="headline">Discover Players Near You, Scout Talent &amp; Book Courts</h1>
         <p class="lead" data-i18n="lead">
-            Developed by <strong>Zakiora</strong>, MatchPoint helps players discover nearby courts, book slots with live holds, and connect with clubs in English and Arabic.
+            Developed by <strong>Zakiora</strong>, MatchPoint is built around smart nearby-player discovery—helping you find local matches and teammates fast, paired with Scout Mode and venue management.
         </p>
 
         <div class="media-box">
-            <video controls preload="metadata" poster="logo.webp">
+            <video controls playsinline preload="metadata" poster="logo.webp">
                 <source src="assets/matchpoint-demo.mp4" type="video/mp4">
+                <span data-i18n="videoFallback">Demo video unavailable in this browser.</span>
             </video>
-            <div class="shots">
-                <img src="assets/screen-discovery.png" alt="Court discovery" class="shot">
-                <img src="assets/screen-booking.png" alt="Booking and checkout" class="shot">
-                <img src="assets/screen-arabic.png" alt="Arabic RTL view" class="shot">
-            </div>
+            <p class="video-note" data-i18n="videoNote">
+                Upload your clip to <code>assets/matchpoint-demo.mp4</code> in GitHub so it plays here.
+            </p>
         </div>
 
         <div class="features">
             <div class="feature">
-                <strong data-i18n="f1t">Court Discovery</strong>
-                <span data-i18n="f1d">Nearest-first clubs, sport filters, pricing, and 30-day availability.</span>
+                <strong data-i18n="f1t">Smart Nearby Discovery</strong>
+                <span data-i18n="f1d">Find players, open matches, and nearby courts in a smart, location-aware way.</span>
             </div>
             <div class="feature">
-                <strong data-i18n="f2t">Slot Holds &amp; Bookings</strong>
-                <span data-i18n="f2d">Live hold timers, server-side locking, and double-booking protection.</span>
+                <strong data-i18n="f2t">Scout Mode</strong>
+                <span data-i18n="f2d">Talent scouting and performance tracking to spot high-potential players and build rosters.</span>
             </div>
             <div class="feature">
-                <strong data-i18n="f3t">Secure Card Checkout</strong>
-                <span data-i18n="f3d">3-D Secure card payments, automated payouts, and 24-hour refund rules.</span>
+                <strong data-i18n="f3t">Venue Management</strong>
+                <span data-i18n="f3d">Live court availability, slot holds, and club schedule controls in one dashboard.</span>
             </div>
             <div class="feature">
-                <strong data-i18n="f4t">Matches &amp; Arabic RTL</strong>
-                <span data-i18n="f4d">Match chat, club onboarding drafts, and full RTL support.</span>
+                <strong data-i18n="f4t">Secure Card Checkout</strong>
+                <span data-i18n="f4d">Protected card payments, clear booking confirmations, and Arabic RTL support.</span>
             </div>
         </div>
 
@@ -218,36 +217,10 @@
         const toggle = document.getElementById("langToggle");
         const ar = {
             btn: "English",
-            badge: "منصة للرياضات المتعددة والملاعب",
-            headline: "حجز ملاعب وتنظيم مباريات بكل بساطة",
-            lead: "طُوّر MatchPoint بواسطة Zakiora لمساعدة اللاعبين على اكتشاف الملاعب القريبة وحجز المواعيد والتواصل مع الأندية بالعربية والإنجليزية.",
-            f1t: "اكتشاف الملاعب",
-            f1d: "ترتيب حسب الأقرب، فلاتر الرياضات، الأسعار، وتوفر لمدة 30 يوماً.",
-            f2t: "الحجز وقفل المواعيد",
-            f2d: "عدّاد حجز مؤقت، قفل على الخادم، ومنع الحجز المكرر.",
-            f3t: "دفع آمن بالبطاقة",
-            f3d: "دفع ببطاقات 3-D Secure، تسويات تلقائية، وسياسة استرداد خلال 24 ساعة.",
-            f4t: "المباريات ودعم RTL",
-            f4d: "دردشة المباريات، حفظ مسودات الأندية، ودعم كامل للعربية.",
-            emailLabel: "البريد الإلكتروني:",
-            waLabel: "واتساب:"
-        };
-        const en = {};
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-            en[el.getAttribute("data-i18n")] = el.textContent;
-        });
-        let isAr = false;
-        toggle.addEventListener("click", () => {
-            isAr = !isAr;
-            document.documentElement.dir = isAr ? "rtl" : "ltr";
-            document.documentElement.lang = isAr ? "ar" : "en";
-            toggle.textContent = isAr ? ar.btn : "العربية";
-            document.querySelectorAll("[data-i18n]").forEach((el) => {
-                const k = el.getAttribute("data-i18n");
-                el.textContent = isAr ? ar[k] : en[k];
-            });
-        });
-    </script>
-
-</body>
-</html>
+            badge: "اكتشاف ذكي للاعبين ووضع الاستكشاف",
+            headline: "اكتشف اللاعبين القريبين منك، فعّل وضع الاستكشاف، واحجز الملاعب",
+            lead: "طُوّر MatchPoint بواسطة Zakiora ليكون جوهره اكتشاف اللاعبين والمباريات القريبة بذكاء، مع وضع الاستكشاف وإدارة الملاعب.",
+            videoFallback: "تعذّر تشغيل الفيديو في هذا المتصفح.",
+            videoNote: "ارفع الفيديو إلى assets/matchpoint-demo.mp4 في GitHub ليظهر هنا.",
+            f1t: "اكتشاف ذكي بالقرب منك",
+            f1d: "اعثر على اللاعبين والمباريات المفت
