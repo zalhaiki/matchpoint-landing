@@ -120,3 +120,318 @@
     }
 
     .tab-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: #6ef3e8;
+      background: var(--accent-soft);
+      border-color: rgba(24, 196, 184, 0.4);
+    }
+
+    .media-box {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: 22px;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      border-radius: 14px;
+      background: #000;
+    }
+
+    .tab-caption {
+      margin: 12px 4px 2px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .feature {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .feature span {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      justify-content: center;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language" aria-pressed="false">العربية</button>
+    </div>
+
+    <header class="hero">
+      <img src="logo.webp" alt="MatchPoint logo" class="logo" />
+      <h1 data-i18n="brand">MatchPoint</h1>
+      <div class="pill" data-i18n="pill">Smart Player Discovery &amp; Scout Mode</div>
+      <h2 data-i18n="headline">Discover Players Near You, Scout Talent &amp; Book Courts</h2>
+      <p class="subtitle" data-i18n="subtitle">
+        Developed by Zakiora Establishment, MatchPoint is built around smart nearby-player discovery—helping you find local matches and teammates fast, paired with Scout Mode and venue management.
+      </p>
+    </header>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="MatchPoint demos">
+        <button
+          id="tab-players"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="videoPanel"
+          data-tab="players"
+          data-i18n="tabPlayers"
+        >Prospective Players</button>
+        <button
+          id="tab-venues"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="videoPanel"
+          data-tab="venues"
+          data-i18n="tabVenues"
+        >Prospective Venues</button>
+        <button
+          id="tab-scout"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="videoPanel"
+          data-tab="scout"
+          data-i18n="tabScout"
+        >Scout Mode</button>
+      </div>
+
+      <div id="videoPanel" class="media-box" role="tabpanel" aria-labelledby="tab-players">
+        <video id="demoVideo" controls playsinline preload="metadata" poster="logo.webp">
+          <source id="demoSource" src="matchpoint-players.mp4" type="video/mp4" />
+          <span data-i18n="videoFallback">Demo video unavailable in this browser.</span>
+        </video>
+        <p id="tabCaption" class="tab-caption" data-i18n="capPlayers">
+          Find nearby players, join open matches, and book courts in seconds.
+        </p>
+      </div>
+
+      <section class="features" aria-label="Features">
+        <div class="feature">
+          <strong data-i18n="f1t">Smart Nearby Discovery</strong>
+          <span data-i18n="f1d">Find players, open matches, and nearby courts in a smart, location-aware way.</span>
+        </div>
+        <div class="feature">
+          <strong data-i18n="f2t">Scout Mode</strong>
+          <span data-i18n="f2d">Talent scouting and performance tracking to spot high-potential players and build rosters.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <span data-i18n="entity">Zakiora Establishment · CR 7055399294</span>
+      <a href="mailto:info@matchpointhub.app">info@matchpointhub.app</a>
+      <a href="tel:+966547921321" dir="ltr">+966547921321</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const videoMap = {
+        players: {
+          src: "matchpoint-players.mp4",
+          captionKey: "capPlayers",
+          tabId: "tab-players"
+        },
+        venues: {
+          src: "matchpoint-venues.mp4",
+          captionKey: "capVenues",
+          tabId: "tab-venues"
+        },
+        scout: {
+          src: "matchpoint-scout.mp4",
+          captionKey: "capScout",
+          tabId: "tab-scout"
+        }
+      };
+
+      const translations = {
+        en: {
+          title: "MatchPoint — Smart Player Discovery & Scout Mode",
+          toggleLabel: "العربية",
+          brand: "MatchPoint",
+          pill: "Smart Player Discovery & Scout Mode",
+          headline: "Discover Players Near You, Scout Talent & Book Courts",
+          subtitle: "Developed by Zakiora Establishment, MatchPoint is built around smart nearby-player discovery—helping you find local matches and teammates fast, paired with Scout Mode and venue management.",
+          tabPlayers: "Prospective Players",
+          tabVenues: "Prospective Venues",
+          tabScout: "Scout Mode",
+          capPlayers: "Find nearby players, join open matches, and book courts in seconds.",
+          capVenues: "Manage court schedules, accept online bookings, and receive automated payouts.",
+          capScout: "Spot high-potential players, track performance, and build stronger rosters.",
+          videoFallback: "Demo video unavailable in this browser.",
+          f1t: "Smart Nearby Discovery",
+          f1d: "Find players, open matches, and nearby courts in a smart, location-aware way.",
+          f2t: "Scout Mode",
+          f2d: "Talent scouting and performance tracking to spot high-potential players and build rosters.",
+          entity: "Zakiora Establishment · CR 7055399294"
+        },
+        ar: {
+          title: "ماتش بوينت — اكتشاف اللاعبين ووضع الاستكشاف",
+          toggleLabel: "EN",
+          brand: "MatchPoint",
+          pill: "اكتشاف ذكي للاعبين ووضع الاستكشاف",
+          headline: "اكتشف اللاعبين بالقرب منك، واستكشف المواهب واحجز الملاعب",
+          subtitle: "طُوّر بواسطة مؤسسة زاكيورا، ويرتكز MatchPoint على الاكتشاف الذكي للاعبين القريبين لمساعدتك في إيجاد المباريات وزملاء الفريق بسرعة، مع وضع الاستكشاف وإدارة الملاعب.",
+          tabPlayers: "للاعبين",
+          tabVenues: "للملاعب والمنشآت",
+          tabScout: "وضع الاستكشاف",
+          capPlayers: "اعثر على اللاعبين القريبين وانضم للمباريات المفتوحة واحجز الملاعب خلال ثوانٍ.",
+          capVenues: "أدر جداول الملاعب واقبل الحجوزات الإلكترونية واستلم المدفوعات تلقائياً.",
+          capScout: "اكتشف المواهب الواعدة وتابع الأداء وابنِ قوائم فرق أقوى.",
+          videoFallback: "فيديو العرض غير متاح في هذا المتصفح.",
+          f1t: "اكتشاف ذكي بالقرب منك",
+          f1d: "اعثر على اللاعبين والمباريات المفتوحة والملاعب القريبة بطريقة ذكية تعتمد على الموقع.",
+          f2t: "وضع الاستكشاف",
+          f2d: "استكشاف المواهب وتتبع الأداء لاكتشاف اللاعبين الواعدين وبناء القوائم.",
+          entity: "مؤسسة زاكيورا · س.ت 7055399294"
+        }
+      };
+
+      const toggleBtn = document.getElementById("langToggle");
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const videoPanel = document.getElementById("videoPanel");
+      const demoVideo = document.getElementById("demoVideo");
+      const demoSource = document.getElementById("demoSource");
+      const tabCaption = document.getElementById("tabCaption");
+
+      let currentLang = "en";
+      let currentTab = "players";
+
+      function applyCaption() {
+        const dict = translations[currentLang] || translations.en;
+        const cfg = videoMap[currentTab] || videoMap.players;
+        tabCaption.setAttribute("data-i18n", cfg.captionKey);
+        tabCaption.textContent = dict[cfg.captionKey];
+      }
+
+      function switchTab(tabKey) {
+        if (!videoMap[tabKey] || tabKey === currentTab) return;
+        currentTab = tabKey;
+        const cfg = videoMap[tabKey];
+
+        tabButtons.forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.dataset.tab === tabKey ? "true" : "false");
+        });
+
+        videoPanel.setAttribute("aria-labelledby", cfg.tabId);
+        demoVideo.pause();
+        demoSource.setAttribute("src", cfg.src);
+        demoVideo.load();
+        applyCaption();
+      }
+
+      function applyLanguage(lang) {
+        const dict = translations[lang] || translations.en;
+        currentLang = lang;
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = dict.title;
+
+        toggleBtn.textContent = dict.toggleLabel;
+        toggleBtn.setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        applyCaption();
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+      });
+    })();
+  </script>
+</body>
+</html>
